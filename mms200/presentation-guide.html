@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMS 200a — Recorded Proposal Presentation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---- Design tokens (shared with the MMS 200 hub and guide pages) --------- */
+:root{
+  --bg:#EEF2F8;
+  --paper:#FFFFFF;
+  --ink:#1B2333;
+  --ink-soft:#4A5568;
+  --ink-muted:#8A94A6;
+  --sidebar:#16243E;
+  --accent:#2F5D9C;
+  --accent-deep:#1E3F6E;
+  --accent-tint:#EAF0FA;
+  --gold:#A9822F;
+  --gold-light:#F2D58F;
+  --gold-tint:#FBF3E1;
+  --green:#1E7B57;
+  --green-tint:#E5F4EC;
+  --red:#B42318;
+  --border:#DAE1EC;
+  --muted-bg:#F4F7FC;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+h1,h2,h3{
+  font-family:"Source Serif 4", Georgia, "Times New Roman", serif;
+  line-height:1.25;
+  font-weight:600;
+  margin:0;
+}
+a{color:var(--accent-deep);}
+.wrap{max-width:920px; margin:0 auto;}
+
+/* ---- Hero ---------------------------------------------------------------- */
+.hero{
+  background:linear-gradient(155deg, var(--accent-deep) 0%, var(--sidebar) 65%);
+  color:#fff;
+  padding:28px 24px 48px;
+}
+.back{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:13.5px; color:#C9D7EE; text-decoration:none;
+  margin-bottom:28px;
+}
+.back:hover{color:#fff; text-decoration:underline;}
+.kicker{
+  text-transform:uppercase; letter-spacing:0.16em;
+  font-size:12px; color:#AFC3E4; margin-bottom:12px;
+}
+.hero h1{color:#fff; font-size:40px; margin-bottom:10px;}
+.hero .dek{color:#D6E0F1; font-size:17px; margin:0 0 24px; max-width:680px;}
+.facts{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;}
+.fact{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:10px;
+  padding:10px 14px;
+}
+.fact .lbl{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#AFC3E4;}
+.fact .val{font-size:17px; font-weight:600; color:#fff;}
+.fact.due{background:var(--gold-tint); border-color:var(--gold-light);}
+.fact.due .lbl{color:var(--gold);}
+.fact.due .val{color:#5C4614;}
+
+/* ---- Sections ------------------------------------------------------------ */
+main{padding:28px 24px 0;}
+.hint{font-size:13.5px; color:var(--ink-soft); margin:0 0 10px 4px;}
+
+.sec{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:12px;
+  box-shadow:0 6px 20px rgba(22,36,62,0.05);
+}
+.sec > summary{
+  list-style:none; cursor:pointer;
+  display:flex; align-items:center; gap:14px;
+  padding:16px 20px;
+}
+.sec > summary::-webkit-details-marker{display:none;}
+.sec > summary:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,93,156,0.35); border-radius:12px;}
+.num{
+  flex:0 0 34px; width:34px; height:34px; border-radius:9px;
+  background:var(--accent-deep); color:#fff;
+  font-family:"Source Serif 4", Georgia, serif; font-weight:700; font-size:17px;
+  display:grid; place-items:center;
+}
+.sum-text{flex:1; min-width:0;}
+.sum-title{display:block; font-family:"Source Serif 4", Georgia, serif; font-size:19px; font-weight:600;}
+.sum-sub{display:block; font-size:13.5px; color:var(--ink-soft);}
+.chev{flex:0 0 20px; width:20px; height:20px; color:var(--ink-soft); transition:transform .2s ease;}
+.sec[open] > summary .chev{transform:rotate(180deg);}
+.sec-body{padding:0 20px 20px 68px; font-size:15.5px;}
+.sec-body p:first-child{margin-top:0;}
+.sec-body p:last-child{margin-bottom:0;}
+
+/* ---- Track tabs (pure CSS) ---------------------------------------------- */
+.tabs input{position:absolute; opacity:0; pointer-events:none;}
+.tablist{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+.tablist label{
+  cursor:pointer;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--muted-bg);
+  font-size:14px; font-weight:600; color:var(--ink-soft);
+}
+.tablist label .t{color:var(--gold); margin-right:4px;}
+#tA:checked ~ .tablist label[for="tA"],
+#tB:checked ~ .tablist label[for="tB"],
+#xA:checked ~ .tablist label[for="xA"],
+#xB:checked ~ .tablist label[for="xB"]{
+  background:var(--accent-deep); border-color:var(--accent-deep); color:#fff;
+}
+#tA:checked ~ .tablist label[for="tA"] .t,
+#tB:checked ~ .tablist label[for="tB"] .t,
+#xA:checked ~ .tablist label[for="xA"] .t,
+#xB:checked ~ .tablist label[for="xB"] .t{color:var(--gold-light);}
+#tA:focus-visible ~ .tablist label[for="tA"],
+#tB:focus-visible ~ .tablist label[for="tB"],
+#xA:focus-visible ~ .tablist label[for="xA"],
+#xB:focus-visible ~ .tablist label[for="xB"]{box-shadow:0 0 0 3px rgba(47,93,156,0.35);}
+.panel{display:none;}
+#tA:checked ~ .pA, #tB:checked ~ .pB,
+#xA:checked ~ .pA, #xB:checked ~ .pB{display:block;}
+
+/* ---- Outline items ------------------------------------------------------- */
+.item{
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent-deep);
+  border-radius:0 10px 10px 0;
+  margin-bottom:10px;
+  background:var(--paper);
+}
+.item.plain{border-left-color:var(--border); background:var(--muted-bg); padding:10px 14px;}
+.item-head{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:10px 14px 4px;
+  font-weight:600; font-size:16px;
+}
+.item.plain .item-head{padding:0 0 2px;}
+.item-head .ltr{color:var(--gold); font-family:"Source Serif 4", Georgia, serif; font-weight:700;}
+.item-head .ch{font-weight:500; color:var(--ink-soft);}
+.item-head .time{
+  margin-left:auto;
+  background:var(--accent-tint); color:var(--accent-deep);
+  border-radius:999px; padding:2px 11px; font-size:12.5px; font-weight:600;
+}
+.item ul{margin:4px 0 10px; padding:0 14px 0 36px; font-size:15px;}
+.item li{margin:2px 0;}
+.item .plain-text{font-size:15px; color:var(--ink-soft);}
+.guide-q{
+  margin:0 14px 12px;
+  background:var(--green-tint); color:#14532D;
+  border-radius:8px; padding:8px 12px; font-size:14.5px;
+}
+
+/* ---- Time allocation ----------------------------------------------------- */
+.bar{display:flex; height:12px; border-radius:999px; overflow:hidden; margin-bottom:12px;}
+.bar span:nth-child(1){background:#B9CBE6;}
+.bar span:nth-child(2){background:#6F93C6;}
+.bar span:nth-child(3){background:var(--accent-deep);}
+.bar span:nth-child(4){background:var(--gold);}
+.slots{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;}
+.slot{border:1px solid var(--border); border-radius:10px; padding:8px 12px;}
+.slot .k{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-soft); line-height:1.3;}
+.slot .k i{flex:0 0 10px; width:10px; height:10px; border-radius:3px;}
+.slot:nth-child(1) .k i{background:#B9CBE6;}
+.slot:nth-child(2) .k i{background:#6F93C6;}
+.slot:nth-child(3) .k i{background:var(--accent-deep);}
+.slot:nth-child(4) .k i{background:var(--gold);}
+.slot .v{font-size:18px; font-weight:600;}
+.note{font-size:13.5px; color:var(--ink-soft); margin:12px 0 0;}
+
+/* ---- Grids --------------------------------------------------------------- */
+.tiles{display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;}
+.tile{background:var(--muted-bg); border-radius:10px; padding:10px 14px; font-size:15px;}
+.tile strong{display:block; color:var(--ink);}
+.due-strip{
+  margin-top:10px; padding:10px 14px; border-radius:10px;
+  background:var(--gold-tint); border:1px solid #EBD9AE; color:#5C4614; font-size:15px;
+}
+
+.checks{margin:0; padding:0; list-style:none;}
+.checks li{display:flex; gap:10px; padding:7px 0; border-bottom:1px solid #EEF1F6; font-size:15px;}
+.checks li:last-child{border-bottom:none;}
+.checks .m{flex:0 0 18px; font-weight:700; text-align:center;}
+.checks .do{color:var(--green);}
+.checks .dont{color:var(--red);}
+.checks .info{color:var(--ink-muted);}
+.checks .tag{
+  display:inline-block; margin-right:6px; font-size:11px; font-weight:600;
+  letter-spacing:0.05em; text-transform:uppercase;
+  padding:1px 7px; border-radius:4px; vertical-align:1px;
+}
+.tag.a{background:var(--accent-tint); color:var(--accent-deep);}
+.tag.b{background:var(--gold-tint); color:#7A5C1C;}
+
+.expect{display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;}
+.expect div{display:flex; gap:10px; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:15px;}
+.expect b{color:var(--gold); font-family:"Source Serif 4", Georgia, serif;}
+
+/* ---- Reminder ------------------------------------------------------------ */
+.remember{
+  display:flex; gap:16px;
+  background:var(--accent-deep); color:#E3EAF6;
+  border-radius:12px; padding:18px 22px; margin-top:16px;
+  border-left:5px solid var(--gold-light);
+}
+.remember h3{color:#fff; font-size:19px; margin-bottom:6px;}
+.remember p{margin:0 0 8px; font-size:15.5px;}
+.remember p:last-child{margin:0; color:#C9D7EE;}
+.remember strong{color:var(--gold-light);}
+
+footer{text-align:center; padding:40px 20px 32px; font-size:12.5px; color:var(--ink-soft);}
+
+@media (max-width: 760px){
+  .hero{padding:24px 16px 40px;}
+  .hero h1{font-size:31px;}
+  .facts{grid-template-columns:repeat(2, 1fr);}
+  main{padding:24px 16px 0;}
+  .sec > summary{padding:14px 16px;}
+  .sec-body{padding:0 16px 18px;}
+  .slots, .tiles, .expect{grid-template-columns:1fr 1fr;}
+}
+@media (max-width: 480px){
+  .slots, .tiles, .expect{grid-template-columns:1fr;}
+  .item-head .time{margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="./">&larr; MMS 200 Resource Hub</a>
+    <div class="kicker">MMS 200a &middot; Proposal Stage &middot; Both Tracks</div>
+    <h1>Recorded Proposal Presentation</h1>
+    <p class="dek">Show that your problem is well defined, your project or study is justified, and your plan is sound and feasible within MMS 200b.</p>
+    <div class="facts">
+      <div class="fact"><div class="lbl">Length</div><div class="val">20 min max</div></div>
+      <div class="fact"><div class="lbl">Format</div><div class="val">Slides + narration</div></div>
+      <div class="fact"><div class="lbl">Submit via</div><div class="val">Unlisted YouTube</div></div>
+      <div class="fact due"><div class="lbl">Deadline</div><div class="val">Sat, Dec 19, 2026</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="hint">Click a section to expand it.</p>
+
+  <!-- 1. PURPOSE -->
+  <details class="sec" open>
+    <summary>
+      <span class="num">1</span>
+      <span class="sum-text"><span class="sum-title">Purpose</span><span class="sum-sub">What this presentation needs to accomplish</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body">
+      <p>Demonstrate that your Special Project has a <strong>clearly defined problem</strong>, a <strong>justified response</strong> to it (an application for Track A, a study for Track B), and a <strong>coherent, methodologically sound, and feasible plan</strong> for carrying it out in MMS 200b.</p>
+      <p>Align your presentation with the manuscript guidelines for your track (<a href="https://reinald-dp.github.io/mms200/sw-manuscript-guide.html">Software Development</a> or <a href="https://reinald-dp.github.io/mms200/rp-manuscript-guide.html">Research</a>) and cover only the <strong>proposal stage</strong>: Chapters I&ndash;IV.</p>
+    </div>
+  </details>
+
+  <!-- 2. OUTLINE -->
+  <details class="sec">
+    <summary>
+      <span class="num">2</span>
+      <span class="sum-text"><span class="sum-title">Presentation Outline</span><span class="sum-sub">Title slide, Chapters I&ndash;IV, and references, by track</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body tabs">
+      <input type="radio" name="outline" id="tA" checked>
+      <input type="radio" name="outline" id="tB">
+      <div class="tablist">
+        <label for="tA"><span class="t">A</span>Software Development</label>
+        <label for="tB"><span class="t">B</span>Research</label>
+      </div>
+
+      <!-- Track A -->
+      <div class="panel pA">
+        <div class="item plain">
+          <div class="item-head"><span class="ltr">A.</span> Title Slide</div>
+          <div class="plain-text">Special Project title &middot; Student name &middot; Special Project Adviser &middot; BA Multimedia Studies</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">B.</span> Introduction <span class="ch">(Chapter I)</span><span class="time">~3 min with title</span></div>
+          <ul>
+            <li>Background of the study</li>
+            <li>Statement of the problem</li>
+            <li>General and specific objectives</li>
+            <li>Significance of the study</li>
+            <li>Scope and limitations</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> What problem are you addressing, and why is it worth addressing?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">C.</span> Review of Related Works <span class="ch">(Chapter II)</span><span class="time">~3 min</span></div>
+          <ul>
+            <li>Related studies and existing apps</li>
+            <li>Comparative analysis of existing solutions</li>
+            <li>Identified gaps and opportunities</li>
+            <li>Conceptual positioning of your application</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> How does your application address the gaps or limitations of what already exists?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">D.</span> Design and Development Methodology <span class="ch">(Chapter III)</span><span class="time">~8 min</span></div>
+          <ul>
+            <li>Requirements analysis: key features and quality requirements</li>
+            <li>Guiding framework</li>
+            <li>Development approach, with a project timeline or Gantt chart across MMS 200a and 200b</li>
+            <li>Architecture and technology stack</li>
+            <li>Interface and feature design: wireframes, mockups, user flows</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> How will you design and build the application, and what justifies your design and technical decisions?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">E.</span> Testing and Evaluation Methodology <span class="ch">(Chapter IV)</span><span class="time">~6 min</span></div>
+          <ul>
+            <li>Functional testing plan</li>
+            <li>User evaluation: participants and how they will be selected</li>
+            <li>Setting, tasks, and instruments (e.g., SUS, task completion rate, think-aloud)</li>
+            <li>How the results will be analyzed</li>
+            <li>How each specific objective will be assessed</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> How will you show that the application works as intended and achieves your objectives?</div>
+        </div>
+        <div class="item plain">
+          <div class="item-head"><span class="ltr">F.</span> References</div>
+          <div class="plain-text">Present the key references that informed your proposal, and cite sources throughout your slides.</div>
+        </div>
+      </div>
+
+      <!-- Track B -->
+      <div class="panel pB">
+        <div class="item plain">
+          <div class="item-head"><span class="ltr">A.</span> Title Slide</div>
+          <div class="plain-text">Special Project title &middot; Student name &middot; Special Project Adviser &middot; BA Multimedia Studies</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">B.</span> Introduction <span class="ch">(Chapter I)</span><span class="time">~3 min with title</span></div>
+          <ul>
+            <li>Background of the study</li>
+            <li>Statement of the problem and research questions</li>
+            <li>General and specific objectives (each mirroring a research question)</li>
+            <li>Significance of the study</li>
+            <li>Scope and limitations</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> What are you investigating, and why does it matter?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">C.</span> Review of Related Literature <span class="ch">(Chapter II)</span><span class="time">~4 min</span></div>
+          <ul>
+            <li>Related literature</li>
+            <li>Thematic or comparative analysis</li>
+            <li>Synthesis of the literature</li>
+            <li>Identified research gaps, linked to your research questions</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> What is already known, and what gap does your study address?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">D.</span> Theoretical and Conceptual Framework <span class="ch">(Chapter III)</span><span class="time">~4 min</span></div>
+          <ul>
+            <li>Theoretical framework: the theory or theories your study draws on</li>
+            <li>Conceptual framework diagram, with each concept traced to a research question</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> What lens are you using, and how does it shape what you will examine?</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="ltr">E.</span> Research Methodology <span class="ch">(Chapter IV)</span><span class="time">~9 min</span></div>
+          <ul>
+            <li>Research design</li>
+            <li>Research setting, participants, or data sources</li>
+            <li>Sampling or data selection procedures</li>
+            <li>Research instruments and measures, with the alignment table (research question &rarr; data &rarr; instrument &rarr; analysis)</li>
+            <li>Data collection procedures, including informed consent and data privacy</li>
+            <li>Data analysis procedures</li>
+          </ul>
+          <div class="guide-q"><strong>Guiding question:</strong> How will you gather and analyze data that actually answers each research question?</div>
+        </div>
+        <div class="item plain">
+          <div class="item-head"><span class="ltr">F.</span> References</div>
+          <div class="plain-text">Present the key references that informed your proposal, and cite sources throughout your slides.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. TIME -->
+  <details class="sec">
+    <summary>
+      <span class="num">3</span>
+      <span class="sum-text"><span class="sum-title">Suggested Time Allocation</span><span class="sum-sub">How to budget your 20 minutes</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body tabs">
+      <input type="radio" name="time" id="xA" checked>
+      <input type="radio" name="time" id="xB">
+      <div class="tablist">
+        <label for="xA"><span class="t">A</span>Software Development</label>
+        <label for="xB"><span class="t">B</span>Research</label>
+      </div>
+      <div class="panel pA">
+        <div class="bar"><span style="width:15%"></span><span style="width:15%"></span><span style="width:40%"></span><span style="width:30%"></span></div>
+        <div class="slots">
+          <div class="slot"><div class="k"><i></i>Title &amp; Introduction</div><div class="v">3 min</div></div>
+          <div class="slot"><div class="k"><i></i>Related Works</div><div class="v">3 min</div></div>
+          <div class="slot"><div class="k"><i></i>Design &amp; Development</div><div class="v">8 min</div></div>
+          <div class="slot"><div class="k"><i></i>Testing &amp; Evaluation</div><div class="v">6 min</div></div>
+        </div>
+      </div>
+      <div class="panel pB">
+        <div class="bar"><span style="width:15%"></span><span style="width:20%"></span><span style="width:20%"></span><span style="width:45%"></span></div>
+        <div class="slots">
+          <div class="slot"><div class="k"><i></i>Title &amp; Introduction</div><div class="v">3 min</div></div>
+          <div class="slot"><div class="k"><i></i>Related Literature</div><div class="v">4 min</div></div>
+          <div class="slot"><div class="k"><i></i>Framework</div><div class="v">4 min</div></div>
+          <div class="slot"><div class="k"><i></i>Methodology</div><div class="v">9 min</div></div>
+        </div>
+      </div>
+      <p class="note">These allocations are indicative. Adjust them to the nature of your project, as long as the total stays within 20 minutes.</p>
+    </div>
+  </details>
+
+  <!-- 4. VIDEO -->
+  <details class="sec">
+    <summary>
+      <span class="num">4</span>
+      <span class="sum-text"><span class="sum-title">Video Format and Technical Requirements</span><span class="sum-sub">Recording, webcam, and upload checklist</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body">
+      <div class="tiles">
+        <div class="tile"><strong>Maximum duration</strong>20 minutes.</div>
+        <div class="tile"><strong>Format</strong>Presentation slides with oral narration.</div>
+        <div class="tile"><strong>Talking head</strong>A webcam overlay of your face must be visible throughout, placed so it doesn&rsquo;t block slide content.</div>
+        <div class="tile"><strong>Audio and video quality</strong>Clear narration, adequate lighting, legible slides, and acceptable recording quality.</div>
+        <div class="tile"><strong>Hosting</strong>Upload to YouTube as an <strong style="display:inline">unlisted</strong> video.</div>
+        <div class="tile"><strong>Accessibility</strong>The video must open from the submitted link without needing extra permissions.</div>
+      </div>
+      <div class="due-strip"><strong>Submission deadline:</strong> Saturday, December 19, 2026, together with your proposal document.</div>
+    </div>
+  </details>
+
+  <!-- 5. GENERAL -->
+  <details class="sec">
+    <summary>
+      <span class="num">5</span>
+      <span class="sum-text"><span class="sum-title">General Presentation Guidelines</span><span class="sum-sub">How to present well</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body">
+      <ul class="checks">
+        <li><span class="m dont">&#10005;</span><span>Do not simply read your manuscript or slides.</span></li>
+        <li><span class="m do">&#10003;</span><span>Prioritize clarity, coherence, conciseness, and academic rigor.</span></li>
+        <li><span class="m do">&#10003;</span><span>Use visuals: diagrams, comparison tables, frameworks, wireframes, and mockups. As a Multimedia Studies student, your slides themselves should show good visual design.</span></li>
+        <li><span class="m do">&#10003;</span><span>Explain and <strong>justify</strong> your decisions rather than merely describing them.</span></li>
+        <li><span class="m do">&#10003;</span><span>Show alignment: problem &rarr; objectives (or research questions) &rarr; design or framework &rarr; testing, evaluation, or methodology.</span></li>
+        <li><span class="m do">&#10003;</span><span>Show that the project can realistically be completed within the MMS 200b term.</span></li>
+        <li><span class="m do">&#10003;</span><span>Use future-oriented language for work that has not yet been done.</span></li>
+        <li><span class="m dont">&#10005;</span><span><span class="tag a">Track A</span>Do not list every feature. Highlight the essential requirements and show how your design addresses them.</span></li>
+        <li><span class="m dont">&#10005;</span><span><span class="tag b">Track B</span>Do not present any collected data. No data collection may begin until your adviser approves the proposal, instruments, and consent materials.</span></li>
+        <li><span class="m info">&#8505;</span><span>A working app demo, test results, research findings, and conclusions are <strong>not required</strong> at this stage.</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- 6. EXPECTATIONS -->
+  <details class="sec">
+    <summary>
+      <span class="num">6</span>
+      <span class="sum-text"><span class="sum-title">Key Expectations</span><span class="sum-sub">What you must convincingly establish by the end</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="sec-body">
+      <div class="expect">
+        <div><b>01</b><span>Your problem has been adequately investigated and clearly defined.</span></div>
+        <div><b>02</b><span>Your proposed application or study is necessary and justified by the gaps you identified.</span></div>
+        <div><b>03</b><span>Your design (Track A) or framework (Track B) responds directly to your objectives or research questions.</span></div>
+        <div><b>04</b><span>Your development approach or research design is appropriate for the problem.</span></div>
+        <div><b>05</b><span>Your testing, evaluation, or data analysis plan is rigorous enough to assess each objective.</span></div>
+        <div><b>06</b><span>Your Special Project is achievable within the MMS 200b term.</span></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="remember">
+    <div>
+      <h3>Remember</h3>
+      <p>This is an <strong>academic proposal presentation</strong>, not a product pitch or a portfolio showcase. Your purpose is to establish the soundness, appropriateness, rigor, and feasibility of your proposed Special Project.</p>
+      <p>Your approved MMS 200a proposal will serve as your blueprint for MMS 200b.</p>
+    </div>
+  </div>
+</main>
+
+<footer>MMS 200 &middot; Recorded Proposal Presentation Guidelines &middot; Dr. Reinald Adrian Pugoy</footer>
+
+</body>
+</html>

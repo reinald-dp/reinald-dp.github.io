@@ -270,7 +270,7 @@ a.res-link:focus-visible{box-shadow:0 0 0 3px rgba(47,93,156,0.35);}
 .adviser-note strong{color:#3F300B;}
 
 
-/* ---- Overleaf how-to ------------------------------------------------------ */
+/* ---- LaTeX note + Overleaf how-to ---------------------------------------- */
 .howto{
   margin:24px 24px 0;
   background:var(--paper);
@@ -278,26 +278,55 @@ a.res-link:focus-visible{box-shadow:0 0 0 3px rgba(47,93,156,0.35);}
   border-left:4px solid #1E7B57;
   border-radius:10px;
 }
+.howto-note{display:flex; gap:12px; align-items:flex-start; padding:16px 18px 12px;}
+.howto-note svg{flex:0 0 20px; width:20px; height:20px; color:#1E7B57; margin-top:2px;}
+.howto-note p{margin:0; font-size:15px; color:var(--ink-soft);}
+.howto-note strong{color:var(--ink);}
+.howto details{border-top:1px solid var(--border); margin:0 18px;}
 .howto summary{
   list-style:none;
   cursor:pointer;
   display:flex;
   align-items:center;
   gap:12px;
-  padding:14px 18px;
-  font-size:15px;
+  padding:12px 0 12px 32px;
+  font-size:14.5px;
   color:var(--ink);
 }
 .howto summary::-webkit-details-marker{display:none;}
-.howto summary svg{flex:0 0 20px; width:20px; height:20px; color:#1E7B57;}
 .howto summary span{flex:1;}
-.howto summary .chev{color:var(--ink-soft); transition:transform .2s ease;}
-.howto[open] summary .chev{transform:rotate(180deg);}
-.howto summary:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,93,156,0.35); border-radius:10px;}
-.howto ol{margin:0; padding:0 22px 16px 58px; font-size:14.5px; color:var(--ink-soft);}
+.howto summary .chev{flex:0 0 20px; width:20px; height:20px; color:var(--ink-soft); transition:transform .2s ease;}
+.howto details[open] summary .chev{transform:rotate(180deg);}
+.howto summary:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,93,156,0.35); border-radius:6px;}
+.howto ol{margin:0; padding:0 4px 14px 52px; font-size:14.5px; color:var(--ink-soft);}
 .howto li{margin:4px 0;}
 .howto li strong{color:var(--ink);}
 @media (max-width: 800px){ .howto{margin:20px 16px 0;} }
+
+
+/* ---- Shared (both tracks) card ------------------------------------------- */
+.shared{padding:24px 24px 0;}
+.shared-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px 22px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent-deep);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:0 10px 30px rgba(22,36,62,0.06);
+  transition:background .15s ease;
+}
+.shared-card:hover, .shared-card:focus-visible{background:var(--accent-tint); outline:none;}
+.shared-card:focus-visible{box-shadow:0 0 0 3px rgba(47,93,156,0.35);}
+.shared-eyebrow{display:block; font-size:11.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:2px;}
+.icon.video{background:var(--gold-tint); color:var(--gold); border:1px solid #EBD9AE;}
+.event-link{display:inline-block; margin-top:3px; font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none;}
+.event-link:hover{text-decoration:underline;}
+@media (max-width: 800px){ .shared{padding:20px 16px 0;} }
 
 /* ---- Deadlines ------------------------------------------------------------ */
 .deadlines{color:var(--ink);}
@@ -394,13 +423,12 @@ footer{
   <div class="wrap hero-grid">
       <div class="updated">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>Last updated <strong><time datetime="2026-11-10">November 10, 2026</time></strong></span>
+        <span>Last updated <strong><time datetime="2026-12-07">December 7, 2026</time></strong></span>
       </div>
     <div class="hero-main">
       <div class="kicker">BA Multimedia Studies · Special Project</div>
       <h1>MMS 200 Resource Hub</h1>
       <span class="byline">Prepared by: <strong>Dr. Reinald Adrian Pugoy</strong> — First Term, AY 2026–2027<br>Faculty of Information and Communication Studies, UP Open University</span>
-      <p class="latex-note"><strong>Manuscript templates are provided in LaTeX.</strong> LaTeX preserves the required formatting (headings, numbering, table of contents, and citations) no matter how often the document is edited, unlike Word files, which tend to break as content changes.</p>
       <div class="section-intro" role="note">
         <div class="section-intro-inner">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="m8 12 4 4 4-4"/></svg>
@@ -422,24 +450,18 @@ footer{
                 </span>
               </li>
               <li>
-                <span class="date"><span class="mon">Dec</span><span class="day">9</span></span>
-                <span class="event">
-                  <span class="event-title">Initial Proposal Document Submission</span>
-                  <span class="event-sub">Wed, Dec 9, 2026</span>
-                </span>
-              </li>
-              <li class="key">
                 <span class="date"><span class="mon">Dec</span><span class="day">10</span></span>
                 <span class="event">
-                  <span class="event-title">Initial Proposal Defense</span>
+                  <span class="event-title">Optional Checkpoint Meeting</span>
                   <span class="event-sub">Thu, Dec 10, 2026</span>
                 </span>
               </li>
-              <li>
+              <li class="key">
                 <span class="date"><span class="mon">Dec</span><span class="day">19</span></span>
                 <span class="event">
-                  <span class="event-title">Revised/Final Proposal Document Submission</span>
+                  <span class="event-title">Submission of Proposal Document &amp; Recorded Presentation</span>
                   <span class="event-sub">Sat, Dec 19, 2026</span>
+                  <a class="event-link" href="https://reinald-dp.github.io/mms200/presentation-guide.html">Presentation guidelines &rarr;</a>
                 </span>
               </li>
             </ol>
@@ -525,19 +547,38 @@ footer{
 
     </section>
 
-    <details class="howto">
-      <summary>
+    <div class="howto">
+      <div class="howto-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 5-3 14"/></svg>
-        <span><strong>New to LaTeX?</strong> How to make your own copy of the Overleaf template</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <ol>
-        <li>Sign in to <a href="https://www.overleaf.com" target="_blank" rel="noopener">Overleaf</a>, or create a free account.</li>
-        <li>Open the template link for your track.</li>
-        <li>Click <strong>Menu</strong> (top-left), then <strong>Copy Project</strong>.</li>
-        <li>Rename the copy, e.g., <em>MMS200-Surname-ShortTitle</em>, and write only in your copy.</li>
-      </ol>
-    </details>
+        <p><strong>Manuscript templates are provided in LaTeX.</strong> LaTeX preserves the required formatting (headings, numbering, table of contents, and citations) no matter how often the document is edited, unlike Word files, which tend to break as content changes.</p>
+      </div>
+      <details>
+        <summary>
+          <span><strong>New to LaTeX?</strong> How to make your own copy of the Overleaf template</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ol>
+          <li>Sign in to <a href="https://www.overleaf.com" target="_blank" rel="noopener">Overleaf</a>, or create a free account.</li>
+          <li>Open the template link for your track.</li>
+          <li>Click <strong>Menu</strong> (top-left), then <strong>Copy Project</strong>.</li>
+          <li>Rename the copy, e.g., <em>MMS200-Surname-ShortTitle</em>, and write only in your copy.</li>
+        </ol>
+      </details>
+    </div>
+
+    <section class="shared" aria-label="For both tracks">
+      <a class="shared-card" href="https://reinald-dp.github.io/mms200/presentation-guide.html">
+        <span class="icon video" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+        </span>
+        <span class="res-text">
+          <span class="shared-eyebrow">Both tracks &middot; Due with the proposal on Dec 19</span>
+          <span class="res-title">Recorded Video Presentation Guidelines</span>
+          <span class="res-desc">What to cover, time limit, recording format, and how to submit</span>
+        </span>
+        <span class="badge web">Web page</span>
+      </a>
+    </section>
 
     <section class="notes" aria-label="Which documents to submit">
       <div class="notes-inner">
